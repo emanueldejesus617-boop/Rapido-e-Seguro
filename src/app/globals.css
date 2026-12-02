@@ -44,48 +44,6 @@ body {
   box-shadow: 0 0 25px -5px rgba(244, 63, 94, 0.25);
 }
 
-/* Festive Christmas & Holiday Animations */
-@keyframes csaSnowfall {
-  0% {
-    transform: translateY(-10vh) translateX(0px) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.75;
-  }
-  50% {
-    transform: translateY(48vh) translateX(18px) rotate(180deg);
-  }
-  90% {
-    opacity: 0.65;
-  }
-  100% {
-    transform: translateY(105vh) translateX(-12px) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-@keyframes csaTwinkle {
-  0%, 100% {
-    opacity: 0.35;
-    transform: scale(0.9);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-}
-
-.animate-csa-snow {
-  animation-name: csaSnowfall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-.animate-csa-twinkle {
-  animation: csaTwinkle 2.4s ease-in-out infinite;
-}
-
 /* Print Styles for Professional Reports */
 @media print {
   body {
