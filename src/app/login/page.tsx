@@ -134,14 +134,12 @@ export default function LoginPage() {
             <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400">From</span>
             <div className="h-px flex-1 bg-slate-800/80" />
           </div>
-          <div className="flex justify-center">
-            <div className="rounded-xl bg-white/95 px-4 py-2 shadow-md ring-1 ring-white/15">
-              <img
-                src="/images/emanus-logo.png"
-                alt="Emanus"
-                className="h-6 w-auto object-contain"
-              />
-            </div>
+          <div className="flex justify-center pt-1">
+            <img
+              src="/images/emanus-logo.png"
+              alt="Emanus"
+              className="h-7 w-auto object-contain drop-shadow-[0_0_6px_rgba(255,255,255,0.45)]"
+            />
           </div>
         </div>
       </div>
@@ -277,13 +275,11 @@ export default function LoginPage() {
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">From</span>
               <div className="h-px flex-1 bg-slate-800/60" />
             </div>
-            <div className="rounded-xl bg-white/95 px-4 py-1.5 shadow-md ring-1 ring-white/15">
-              <img
-                src="/images/emanus-logo.png"
-                alt="Emanus"
-                className="h-5 w-auto object-contain"
-              />
-            </div>
+            <img
+              src="/images/emanus-logo.png"
+              alt="Emanus"
+              className="h-6 w-auto object-contain drop-shadow-[0_0_6px_rgba(255,255,255,0.45)]"
+            />
           </div>
         </div>
       </div>

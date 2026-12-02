@@ -25,17 +25,17 @@ export function BrandLogo({
 
   return (
     <div className={`flex items-center gap-3 ${className}`}>
-      {/* Símbolo do Logo (CSA - Rápido e Seguro) */}
+      {/* Símbolo do Logo (CSA - Rápido e Seguro, sem fundo) */}
       <div
-        className="relative overflow-hidden rounded-2xl bg-white/95 px-2 py-1 shadow-lg shadow-sky-950/40 ring-1 ring-sky-400/40 shrink-0 flex items-center justify-center transition-transform hover:scale-105"
+        className="relative shrink-0 flex items-center justify-center transition-transform hover:scale-105"
         style={{ width: Math.round(dimensions.img * 1.45), height: dimensions.img + 8 }}
       >
         <Image
           src="/images/logo.png"
           alt="CSA - Rápido e Seguro"
-          width={Math.round(dimensions.img * 1.35)}
-          height={dimensions.img}
-          className="object-contain w-full h-full"
+          width={Math.round(dimensions.img * 1.45)}
+          height={dimensions.img + 8}
+          className="object-contain w-full h-full drop-shadow-[0_0_6px_rgba(255,255,255,0.45)]"
           priority
         />
       </div>
