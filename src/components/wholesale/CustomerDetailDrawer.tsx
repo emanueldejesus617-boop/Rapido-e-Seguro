@@ -19,6 +19,7 @@ import {
   ChevronDown,
   ChevronUp,
   AlertTriangle,
+  Download,
 } from 'lucide-react';
 import { WholesaleCustomer, WholesaleSale } from '@/types';
 import { formatKz, formatDatePt } from '@/lib/utils';
@@ -27,6 +28,7 @@ import {
   groupSalesByMonth,
   MonthSubtotals,
 } from './wholesaleConfig';
+import { downloadCustomerMonthlyPdf } from '@/lib/wholesalePdfGenerator';
 
 interface CustomerDetailDrawerProps {
   isOpen: boolean;
@@ -36,6 +38,7 @@ interface CustomerDetailDrawerProps {
   onSaleDeleted: (saleId: string) => void;
   onCustomerDeleted: (customerId: string) => void;
   userRole?: string;
+  userName?: string;
 }
 
 export function CustomerDetailDrawer({
@@ -46,6 +49,7 @@ export function CustomerDetailDrawer({
   onSaleDeleted,
   onCustomerDeleted,
   userRole,
+  userName,
 }: CustomerDetailDrawerProps) {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [deletingCustomer, setDeletingCustomer] = useState(false);
@@ -161,7 +165,26 @@ export function CustomerDetailDrawer({
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 self-end sm:self-auto">
+          <div className="flex flex-wrap items-center gap-2 self-end sm:self-auto">
+            <button
+              onClick={() => {
+                const targetMonth =
+                  selectedMonth !== 'all'
+                    ? monthsData.find((m) => m.yearMonth === selectedMonth) || null
+                    : null;
+                downloadCustomerMonthlyPdf({
+                  customer,
+                  month: targetMonth,
+                  userName,
+                });
+              }}
+              disabled={sales.length === 0}
+              className="flex items-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/15 px-3.5 py-2 text-xs font-bold text-sky-300 hover:bg-sky-500 hover:text-white transition disabled:opacity-40 disabled:cursor-not-allowed"
+              title="Baixar Relatório Mensal em PDF deste cliente"
+            >
+              <Download size={14} />
+              <span>Baixar PDF</span>
+            </button>
             <button
               onClick={handlePrint}
               className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3.5 py-2 text-xs font-bold text-slate-300 hover:bg-slate-700 hover:text-white transition"
@@ -315,11 +338,28 @@ export function CustomerDetailDrawer({
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 text-xs">
-                      <span className="text-slate-400">Subtotal do Mês:</span>
-                      <span className="font-mono font-black text-sky-400 text-sm sm:text-base">
-                        {formatKz(month.totalFinal)}
-                      </span>
+                    <div className="flex flex-wrap items-center gap-3 text-xs">
+                      <div className="flex items-center gap-2">
+                        <span className="text-slate-400">Subtotal do Mês:</span>
+                        <span className="font-mono font-black text-sky-400 text-sm sm:text-base">
+                          {formatKz(month.totalFinal)}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          downloadCustomerMonthlyPdf({
+                            customer,
+                            month,
+                            userName,
+                          })
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-[11px] font-bold text-sky-300 hover:bg-sky-500 hover:text-white transition active:scale-95"
+                        title={`Baixar Relatório PDF de ${month.label}`}
+                      >
+                        <Download size={13} />
+                        <span>Baixar PDF ({month.label})</span>
+                      </button>
                     </div>
                   </div>
 
@@ -407,8 +447,8 @@ export function CustomerDetailDrawer({
                           <th className="p-3">Data</th>
                           <th className="p-3">Produto</th>
                           <th className="p-3 text-right">Qtd</th>
-                          <th className="p-3 text-right">Valor Unitário</th>
-                          <th className="p-3 text-right text-yellow-400">+ Bónus</th>
+                          <th className="p-3 text-right">Valor (Kz)</th>
+                          <th className="p-3 text-right text-yellow-400">Bónus (Kz)</th>
                           <th className="p-3 text-right text-sky-400 font-bold">Total</th>
                           <th className="p-3">Observações</th>
                           {userRole === 'admin' && <th className="p-3 text-center">Ações</th>}
@@ -434,7 +474,7 @@ export function CustomerDetailDrawer({
                                 {formatKz(s.valor)}
                               </td>
                               <td className="p-3 font-mono text-right text-yellow-400 font-semibold">
-                                {s.bonus > 0 ? `+${formatKz(s.bonus)}` : '—'}
+                                {s.bonus > 0 ? formatKz(s.bonus) : '—'}
                               </td>
                               <td className="p-3 font-mono text-right text-sky-400 font-extrabold">
                                 {formatKz(s.total)}

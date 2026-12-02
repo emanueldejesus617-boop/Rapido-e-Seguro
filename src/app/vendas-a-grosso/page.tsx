@@ -24,14 +24,17 @@ import {
   CheckCircle2,
   Package,
   Trash2,
+  Download,
+  Loader2,
 } from 'lucide-react';
-import { formatKz, formatDatePt } from '@/lib/utils';
-import { AuthUser, WholesaleCustomer, WholesaleSummary } from '@/types';
+import { formatKz, formatDatePt, getTodayDateString } from '@/lib/utils';
+import { AuthUser, WholesaleCustomer, WholesaleSale, WholesaleSummary } from '@/types';
 import { NewCustomerModal } from '@/components/wholesale/NewCustomerModal';
 import { NewSaleModal } from '@/components/wholesale/NewSaleModal';
 import { CustomerDetailDrawer } from '@/components/wholesale/CustomerDetailDrawer';
-import { getProductConfig } from '@/components/wholesale/wholesaleConfig';
+import { getProductConfig, groupSalesByMonth, formatYearMonthPt } from '@/components/wholesale/wholesaleConfig';
 import { HeaderInstallButton } from '@/components/InstallPwaButton';
+import { downloadAllWholesaleMonthlyPdf, downloadCustomerMonthlyPdf } from '@/lib/wholesalePdfGenerator';
 
 function WholesaleContent() {
   const router = useRouter();
@@ -42,9 +45,12 @@ function WholesaleContent() {
 
   // Dados de clientes e métricas
   const [customers, setCustomers] = useState<WholesaleCustomer[]>([]);
+  const [allSales, setAllSales] = useState<WholesaleSale[]>([]);
   const [summary, setSummary] = useState<WholesaleSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [selectedReportMonth, setSelectedReportMonth] = useState<string>(getTodayDateString().slice(0, 7));
+  const [downloadingCustomerId, setDownloadingCustomerId] = useState<string | null>(null);
 
   // Modais e gaveta
   const [isNewCustomerModalOpen, setIsNewCustomerModalOpen] = useState(false);
@@ -72,13 +78,14 @@ function WholesaleContent() {
     initAuth();
   }, [router]);
 
-  // 2. Carregar lista de clientes e resumo
+  // 2. Carregar lista de clientes, vendas e resumo
   const loadData = async () => {
     try {
       setLoading(true);
-      const [resCustomers, resSummary] = await Promise.all([
+      const [resCustomers, resSummary, resSales] = await Promise.all([
         fetch('/api/wholesale/customers'),
         fetch('/api/wholesale/summary'),
+        fetch('/api/wholesale/sales'),
       ]);
 
       if (resCustomers.ok) {
@@ -89,12 +96,30 @@ function WholesaleContent() {
         const sData = await resSummary.json();
         setSummary(sData.summary || null);
       }
+      if (resSales.ok) {
+        const salesData = await resSales.json();
+        const list: WholesaleSale[] = salesData.sales || [];
+        setAllSales(list);
+      }
     } catch (err) {
       console.error('Erro ao carregar dados de vendas a grosso:', err);
     } finally {
       setLoading(false);
     }
   };
+
+  // Meses disponíveis para relatório mensal
+  const availableReportMonths = useMemo(() => {
+    const set = new Set<string>();
+    const currentYm = getTodayDateString().slice(0, 7);
+    set.add(currentYm);
+    for (const s of allSales) {
+      if (s.data && s.data.length >= 7) {
+        set.add(s.data.slice(0, 7));
+      }
+    }
+    return Array.from(set).sort((a, b) => b.localeCompare(a));
+  }, [allSales]);
 
   useEffect(() => {
     if (user) {
@@ -182,6 +207,70 @@ function WholesaleContent() {
   const handleOpenCustomer = async (cust: WholesaleCustomer) => {
     // Carregar detalhes completos com as vendas
     await reloadSelectedCustomer(cust.id);
+  };
+
+  const handleDownloadAllMonthlyPdf = () => {
+    const filtered =
+      selectedReportMonth !== 'all'
+        ? allSales.filter((s) => (s.data || '').startsWith(selectedReportMonth))
+        : allSales;
+
+    if (filtered.length === 0) {
+      setFeedback({
+        type: 'error',
+        message: `Nenhuma venda registada em ${selectedReportMonth === 'all' ? 'nenhum mês' : formatYearMonthPt(selectedReportMonth)} para gerar relatório.`,
+      });
+      return;
+    }
+
+    downloadAllWholesaleMonthlyPdf({
+      sales: allSales,
+      yearMonth: selectedReportMonth,
+      userName: user?.name,
+    });
+  };
+
+  const handleDownloadCustomerPdf = async (cust: WholesaleCustomer) => {
+    try {
+      setDownloadingCustomerId(cust.id);
+      const res = await fetch(`/api/wholesale/customers/${cust.id}`);
+      if (!res.ok) throw new Error('Falha ao carregar dados do cliente');
+      const data = await res.json();
+      const fullCustomer: WholesaleCustomer = data.customer;
+      const sales = fullCustomer.sales || [];
+
+      if (sales.length === 0) {
+        setFeedback({
+          type: 'error',
+          message: `O cliente "${cust.nome}" ainda não possui vendas registadas.`,
+        });
+        return;
+      }
+
+      const months = groupSalesByMonth(sales);
+      const targetMonth =
+        selectedReportMonth !== 'all'
+          ? months.find((m) => m.yearMonth === selectedReportMonth) || null
+          : null;
+
+      if (selectedReportMonth !== 'all' && !targetMonth) {
+        setFeedback({
+          type: 'error',
+          message: `"${cust.nome}" não tem vendas em ${formatYearMonthPt(selectedReportMonth)}. Selecione "Todos os Meses" ou outro mês.`,
+        });
+        return;
+      }
+
+      downloadCustomerMonthlyPdf({
+        customer: fullCustomer,
+        month: targetMonth,
+        userName: user?.name,
+      });
+    } catch (e: any) {
+      setFeedback({ type: 'error', message: e.message || 'Erro ao gerar PDF do cliente' });
+    } finally {
+      setDownloadingCustomerId(null);
+    }
   };
 
   return (
@@ -326,9 +415,9 @@ function WholesaleContent() {
           </div>
         </div>
 
-        {/* Barra de Pesquisa e Filtros */}
-        <div className="rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#0d1424] p-4 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="relative w-full sm:w-96">
+        {/* Barra de Pesquisa, Mês e Relatório Geral */}
+        <div className="rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#0d1424] p-4 shadow-xl flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+          <div className="relative w-full lg:w-80">
             <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
             <input
               type="text"
@@ -339,8 +428,39 @@ function WholesaleContent() {
             />
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-slate-400 self-end sm:self-auto">
-            <span>Mostrando <strong className="text-white">{filteredCustomers.length}</strong> de <strong className="text-white">{customers.length}</strong> clientes</span>
+          <div className="flex flex-wrap items-center justify-between lg:justify-end gap-2.5">
+            <div className="flex items-center gap-2 rounded-2xl border border-slate-800 bg-[#070b14] px-3 py-2 text-xs">
+              <Calendar size={14} className="text-sky-400 shrink-0" />
+              <select
+                value={selectedReportMonth}
+                onChange={(e) => setSelectedReportMonth(e.target.value)}
+                aria-label="Selecionar mês do relatório"
+                className="bg-transparent text-white font-semibold focus:outline-none cursor-pointer text-xs"
+              >
+                <option value="all" className="bg-slate-900 text-white">
+                  Todos os Meses
+                </option>
+                {availableReportMonths.map((ym) => (
+                  <option key={ym} value={ym} className="bg-slate-900 text-white">
+                    {formatYearMonthPt(ym)}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleDownloadAllMonthlyPdf}
+              className="inline-flex items-center gap-2 rounded-2xl border border-sky-500/40 bg-sky-500/15 px-4 py-2.5 text-xs font-bold text-sky-300 hover:bg-sky-500 hover:text-white transition active:scale-95"
+              title="Baixar Relatório Mensal Geral de todos os clientes em PDF"
+            >
+              <Download size={14} />
+              <span>Relatório Geral (PDF)</span>
+            </button>
+
+            <span className="text-xs text-slate-400 hidden sm:inline">
+              <strong className="text-white">{filteredCustomers.length}</strong>/{customers.length} clientes
+            </span>
           </div>
         </div>
 
@@ -391,6 +511,22 @@ function WholesaleContent() {
                     </div>
 
                     <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={downloadingCustomerId === cust.id}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDownloadCustomerPdf(cust);
+                        }}
+                        className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-800/80 border border-slate-700 text-sky-400 hover:bg-sky-500 hover:text-white transition disabled:opacity-50"
+                        title={`Baixar Relatório Mensal de ${cust.nome} (PDF)`}
+                      >
+                        {downloadingCustomerId === cust.id ? (
+                          <Loader2 size={13} className="animate-spin" />
+                        ) : (
+                          <Download size={13} />
+                        )}
+                      </button>
                       <button
                         type="button"
                         onClick={(e) => {
@@ -479,6 +615,7 @@ function WholesaleContent() {
         onSaleDeleted={handleSaleDeleted}
         onCustomerDeleted={handleCustomerDeleted}
         userRole={user?.role}
+        userName={user?.name}
       />
 
       {/* Modal de Confirmação para Eliminar Cliente */}

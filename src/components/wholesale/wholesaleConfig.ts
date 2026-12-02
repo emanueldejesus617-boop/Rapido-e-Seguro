@@ -123,13 +123,12 @@ export function groupSalesByMonth(sales: WholesaleSale[]): MonthSubtotals[] {
 
     const m = map.get(ym)!;
     const qtd = Number(s.quantidade) || 0;
-    const valUnit = Number(s.valor) || 0;
+    const val = Number(s.valor) || 0;
     const bns = Number(s.bonus) || 0;
-    const tot = Number(s.total) || 0;
-    const valBruto = qtd * valUnit;
+    const tot = Number(s.total) || val;
 
     m.totalQuantidade += qtd;
-    m.totalValor += valBruto;
+    m.totalValor += val;
     m.totalBonus += bns;
     m.totalFinal += tot;
     m.salesCount += 1;
@@ -148,7 +147,7 @@ export function groupSalesByMonth(sales: WholesaleSale[]): MonthSubtotals[] {
       };
     }
     m.byProduct[s.produto].quantidade += qtd;
-    m.byProduct[s.produto].valorTotal += valBruto;
+    m.byProduct[s.produto].valorTotal += val;
     m.byProduct[s.produto].bonusTotal += bns;
     m.byProduct[s.produto].totalFinal += tot;
   }

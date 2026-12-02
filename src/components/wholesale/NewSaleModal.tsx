@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { X, ShoppingBag, Calendar, Package, Hash, DollarSign, Gift, Calculator, AlertCircle, Loader2 } from 'lucide-react';
+import { X, ShoppingBag, Calendar, Package, Hash, DollarSign, Gift, AlertCircle, Loader2 } from 'lucide-react';
 import { WHOLESALE_PRODUCTS, getProductConfig } from './wholesaleConfig';
 import { formatKz, getTodayDateString } from '@/lib/utils';
 import { WholesaleCustomer } from '@/types';
@@ -36,12 +36,9 @@ export function NewSaleModal({
     }
   }, [produto]);
 
-  // Cálculo dinâmico do total: TOTAL = VENDAS + BÓNUS
-  const totalCalculado = useMemo(() => {
-    const val = parseFloat(valor) || 0;
-    const bns = parseFloat(bonus) || 0;
-    return val + bns;
-  }, [valor, bonus]);
+  // Sem soma automática: cada valor específico (quantidade, valor e bónus) é registado individualmente
+  const valorNum = useMemo(() => parseFloat(valor) || 0, [valor]);
+  const bonusNum = useMemo(() => parseFloat(bonus) || 0, [bonus]);
 
   if (!isOpen || !customer) return null;
 
@@ -74,7 +71,7 @@ export function NewSaleModal({
           quantidade: qtdNum,
           valor: valNum,
           bonus: bnsNum,
-          total: totalCalculado,
+          total: valNum,
           observacoes: observacoes.trim() || null,
         }),
       });
@@ -201,7 +198,7 @@ export function NewSaleModal({
             <div>
               <label className="text-xs font-semibold text-sky-400 block mb-1 flex items-center gap-1.5">
                 <Gift size={13} className="text-sky-400" />
-                <span>+ Bónus (Kz)</span>
+                <span>Bónus (Kz)</span>
               </label>
               <input
                 type="number"
@@ -215,24 +212,22 @@ export function NewSaleModal({
             </div>
           </div>
 
-          {/* Destaque do Total Calculado */}
-          <div className="rounded-2xl border border-sky-800/60 bg-gradient-to-br from-sky-950/40 via-[#070b14] to-[#071328] p-4 flex items-center justify-between shadow-inner">
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
-                <Calculator size={16} />
-              </div>
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                  Total da Venda
-                </span>
-                <span className="text-[10px] text-slate-500">
-                  Vendas + Bónus
-                </span>
+          {/* Resumo dos Valores Registados (sem soma entre si) */}
+          <div className="rounded-2xl border border-sky-800/60 bg-gradient-to-br from-sky-950/40 via-[#070b14] to-[#071328] p-4 grid grid-cols-2 gap-3 shadow-inner">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                Valor Registado
+              </span>
+              <div className="text-base sm:text-lg font-extrabold font-mono text-sky-400 mt-0.5">
+                {formatKz(valorNum)}
               </div>
             </div>
-            <div className="text-right">
-              <div className="text-xl sm:text-2xl font-extrabold font-mono text-sky-400">
-                {formatKz(totalCalculado)}
+            <div className="text-right border-l border-slate-800/80 pl-3">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                Bónus Registado
+              </span>
+              <div className="text-base sm:text-lg font-extrabold font-mono text-yellow-400 mt-0.5">
+                {formatKz(bonusNum)}
               </div>
             </div>
           </div>
