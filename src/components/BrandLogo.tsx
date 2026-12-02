@@ -25,17 +25,17 @@ export function BrandLogo({
 
   return (
     <div className={`flex items-center gap-3 ${className}`}>
-      {/* Símbolo do Logo (Smartphone com Fluido Azul CSA) */}
+      {/* Símbolo do Logo (CSA - Rápido e Seguro) */}
       <div
-        className="relative overflow-hidden rounded-2xl bg-white p-1 shadow-lg shadow-sky-950/40 ring-1 ring-sky-400/40 shrink-0 flex items-center justify-center transition-transform hover:scale-105"
-        style={{ width: dimensions.img + 8, height: dimensions.img + 8 }}
+        className="relative overflow-hidden rounded-2xl bg-white/95 px-2 py-1 shadow-lg shadow-sky-950/40 ring-1 ring-sky-400/40 shrink-0 flex items-center justify-center transition-transform hover:scale-105"
+        style={{ width: Math.round(dimensions.img * 1.45), height: dimensions.img + 8 }}
       >
         <Image
           src="/images/logo.png"
           alt="CSA - Rápido e Seguro"
-          width={dimensions.img}
+          width={Math.round(dimensions.img * 1.35)}
           height={dimensions.img}
-          className="object-contain"
+          className="object-contain w-full h-full"
           priority
         />
       </div>

@@ -1,11 +1,14 @@
-const CACHE_NAME = 'rapido-seguro-v1';
+const CACHE_NAME = 'rapido-seguro-v3';
 const STATIC_ASSETS = [
-  '/',
   '/manifest.json',
+  '/images/logo.png',
+  '/images/emanus-logo.png',
   '/icons/icon-192x192.png',
   '/icons/icon-512x512.png',
-  '/icons/icon.svg',
-  '/icons/apple-touch-icon.png'
+  '/icons/icon-maskable-192x192.png',
+  '/icons/icon-maskable-512x512.png',
+  '/icons/apple-touch-icon.png',
+  '/favicon.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -35,15 +38,31 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Do not cache API or database calls (always network)
-  if (url.pathname.startsWith('/api/') || event.request.method !== 'GET') {
+  // Nunca interceptar chamadas API, Next.js assets (_next) ou pedidos não-GET
+  // para evitar servir HTML/CSS desatualizados (que quebram a estilização)
+  if (
+    event.request.method !== 'GET' ||
+    url.pathname.startsWith('/api/') ||
+    url.pathname.startsWith('/_next/') ||
+    event.request.mode === 'navigate'
+  ) {
+    return;
+  }
+
+  // Apenas assets estáticos da pasta public (imagens, ícones, manifest)
+  const isPublicAsset =
+    url.pathname.startsWith('/images/') ||
+    url.pathname.startsWith('/icons/') ||
+    url.pathname === '/manifest.json' ||
+    url.pathname === '/favicon.png';
+
+  if (!isPublicAsset) {
     return;
   }
 
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        // Clone response and cache static resources
         if (response && response.status === 200 && response.type === 'basic') {
           const responseToCache = response.clone();
           caches.open(CACHE_NAME).then((cache) => {
@@ -52,13 +71,6 @@ self.addEventListener('fetch', (event) => {
         }
         return response;
       })
-      .catch(() => {
-        return caches.match(event.request).then((cached) => {
-          if (cached) return cached;
-          if (event.request.mode === 'navigate') {
-            return caches.match('/');
-          }
-        });
-      })
+      .catch(() => caches.match(event.request))
   );
 });

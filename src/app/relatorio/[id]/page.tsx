@@ -24,6 +24,7 @@ import {
 import { formatKz, formatDatePt } from '@/lib/utils';
 import { AuthUser, DailyReport } from '@/types';
 import Link from 'next/link';
+import { BrandLogo } from '@/components/BrandLogo';
 
 function ReportDetailContent() {
   const params = useParams();
@@ -168,12 +169,10 @@ function ReportDetailContent() {
             {/* Header */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-800 pb-5 print:border-slate-300 gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-sky-600 text-white font-bold print:border print:border-slate-800 shrink-0">
-                  <Zap size={26} className="fill-white" />
-                </div>
+                <BrandLogo size="md" showText={false} />
                 <div>
                   <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white print:text-black">
-                    RÁPIDO E SEGURO
+                    CSA — RÁPIDO E SEGURO
                   </h2>
                   <p className="text-xs font-medium text-sky-400 print:text-slate-600">
                     Relatório Oficial de Fecho Diário de Recargas

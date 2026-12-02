@@ -127,16 +127,21 @@ export default function LoginPage() {
           </div>
         </div>
 
-        {/* Bottom caption — EMANUS */}
-        <div className="relative space-y-1">
+        {/* Bottom caption — From EMANUS */}
+        <div className="relative space-y-2">
           <div className="flex items-center gap-2">
             <div className="h-px flex-1 bg-slate-800/80" />
-            <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-600">Desenvolvido por</span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400">From</span>
             <div className="h-px flex-1 bg-slate-800/80" />
           </div>
-          <div className="text-center">
-            <span className="text-xs font-extrabold tracking-widest text-slate-400 uppercase">EMANUS</span>
-            <div className="text-[10px] text-slate-600 mt-0.5">Emanuel De Jesus</div>
+          <div className="flex justify-center">
+            <div className="rounded-xl bg-white/95 px-4 py-2 shadow-md ring-1 ring-white/15">
+              <img
+                src="/images/emanus-logo.png"
+                alt="Emanus"
+                className="h-6 w-auto object-contain"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -266,14 +271,19 @@ export default function LoginPage() {
           </div>
 
           {/* EMANUS Signature (mobile/right panel) */}
-          <div className="flex flex-col items-center gap-1.5 pt-1">
+          <div className="flex flex-col items-center gap-2 pt-1">
             <div className="flex items-center gap-2 w-full">
               <div className="h-px flex-1 bg-slate-800/60" />
-              <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-slate-700">Desenvolvido por</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">From</span>
               <div className="h-px flex-1 bg-slate-800/60" />
             </div>
-            <span className="text-xs font-extrabold tracking-widest text-slate-500 uppercase">EMANUS</span>
-            <p className="text-[10px] text-slate-700 text-center">Emanuel De Jesus</p>
+            <div className="rounded-xl bg-white/95 px-4 py-1.5 shadow-md ring-1 ring-white/15">
+              <img
+                src="/images/emanus-logo.png"
+                alt="Emanus"
+                className="h-5 w-auto object-contain"
+              />
+            </div>
           </div>
         </div>
       </div>

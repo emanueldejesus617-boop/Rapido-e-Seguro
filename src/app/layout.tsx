@@ -50,12 +50,24 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-[#070d1e] text-slate-100 antialiased font-sans overflow-x-hidden">
         {children}
-        {/* Service Worker Registration */}
+        {/* Service Worker Registration (apenas em produção; em localhost limpa SW antigo para não quebrar CSS) */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
               if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
                 window.addEventListener('load', function() {
+                  var isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+                  if (isLocal) {
+                    navigator.serviceWorker.getRegistrations().then(function(regs) {
+                      regs.forEach(function(r) { r.unregister(); });
+                    });
+                    if ('caches' in window) {
+                      caches.keys().then(function(keys) {
+                        keys.forEach(function(k) { caches.delete(k); });
+                      });
+                    }
+                    return;
+                  }
                   navigator.serviceWorker.register('/sw.js').then(
                     function(registration) {
                       console.log('PWA ServiceWorker registrado com sucesso:', registration.scope);

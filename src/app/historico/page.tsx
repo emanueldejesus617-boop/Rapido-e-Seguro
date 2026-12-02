@@ -25,6 +25,7 @@ import { formatKz, formatDatePt, getTodayDateString } from '@/lib/utils';
 import { AuthUser, DailyReport } from '@/types';
 import Link from 'next/link';
 import { HeaderInstallButton } from '@/components/InstallPwaButton';
+import { BrandLogo } from '@/components/BrandLogo';
 
 function HistoricoContent() {
   const router = useRouter();
@@ -91,7 +92,7 @@ function HistoricoContent() {
     setEndDate(urlEnd);
     setStatusFilter(urlStatus);
     loadReports(urlStart, urlEnd, urlStatus);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
   const showFeedback = (type: 'success' | 'error', message: string) => {
@@ -173,9 +174,7 @@ function HistoricoContent() {
             <Menu size={20} />
           </button>
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-600 text-white font-bold">
-              <Zap size={16} className="fill-white" />
-            </div>
+            <BrandLogo size="sm" showText={false} />
             <div>
               <div className="text-xs font-bold text-white leading-tight">Arquivo Digital</div>
               <div className="text-[9px] text-sky-400 font-semibold uppercase">Rápido e Seguro</div>
@@ -246,11 +245,10 @@ function HistoricoContent() {
         <div className="p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
           {feedback && (
             <div
-              className={`flex items-center gap-2.5 rounded-xl p-3.5 text-xs font-semibold ${
-                feedback.type === 'success'
+              className={`flex items-center gap-2.5 rounded-xl p-3.5 text-xs font-semibold ${feedback.type === 'success'
                   ? 'border border-sky-500/40 bg-sky-600 text-sky-400'
                   : 'border border-rose-800 bg-rose-950/80 text-rose-300'
-              }`}
+                }`}
             >
               {feedback.type === 'success' ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
               <span>{feedback.message}</span>
@@ -380,11 +378,10 @@ function HistoricoContent() {
                           {(r.status === 'rascunho' || user?.role === 'admin') && (
                             <button
                               onClick={() => setDeleteModal({ isOpen: true, report: r })}
-                              className={`p-1.5 transition rounded-lg ${
-                                r.status === 'fechado'
+                              className={`p-1.5 transition rounded-lg ${r.status === 'fechado'
                                   ? 'text-slate-500 hover:text-rose-400 hover:bg-rose-950/40'
                                   : 'text-slate-500 hover:text-rose-400 hover:bg-slate-800'
-                              }`}
+                                }`}
                               title={r.status === 'fechado' ? "Eliminar este relatório fechado (Admin)" : "Eliminar rascunho"}
                             >
                               <Trash2 size={15} />

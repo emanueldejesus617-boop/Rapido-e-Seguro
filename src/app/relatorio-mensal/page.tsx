@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Sidebar } from '@/components/Sidebar';
 import { HeaderInstallButton } from '@/components/InstallPwaButton';
+import { BrandLogo } from '@/components/BrandLogo';
 import {
   CalendarCheck,
   TrendingUp,
@@ -358,9 +359,7 @@ function RelatorioMensalContent() {
             <Menu size={20} />
           </button>
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-600 text-white font-bold">
-              <CalendarCheck size={16} />
-            </div>
+            <BrandLogo size="sm" showText={false} />
             <div>
               <div className="text-xs font-bold text-white leading-tight">Histórico Mensal</div>
               <div className="text-[9px] text-sky-400 font-semibold uppercase">Rápido e Seguro</div>

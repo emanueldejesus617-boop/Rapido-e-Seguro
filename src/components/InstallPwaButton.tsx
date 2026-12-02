@@ -99,8 +99,8 @@ export const InstallHelpModal: React.FC<{
         </button>
 
         <div className="flex items-center gap-3 mb-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-lg shadow-sky-950/60">
-            <Download size={24} />
+          <div className="flex h-12 w-16 items-center justify-center rounded-2xl bg-white/95 p-1.5 shadow-lg shadow-sky-950/60 ring-1 ring-sky-400/40 shrink-0">
+            <img src="/images/logo.png" alt="CSA Rápido e Seguro" className="h-full w-full object-contain" />
           </div>
           <div>
             <h3 className="text-base font-extrabold text-white">Instalar App no Dispositivo</h3>
