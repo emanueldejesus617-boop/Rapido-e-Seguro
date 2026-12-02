@@ -181,23 +181,24 @@ function DashboardContent() {
       />
 
       {/* Mobile Top Header */}
-      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between border-b border-slate-800/80 bg-[#070b14]/95 px-4 py-3 backdrop-blur-md">
-        <div className="flex items-center gap-2.5">
+      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-slate-800/80 bg-[#070b14]/95 px-3 sm:px-4 py-2.5 sm:py-3 backdrop-blur-md">
+        <div className="flex items-center gap-2 min-w-0">
           <button
             onClick={() => setIsMobileMenuOpen(true)}
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 border border-slate-800 text-slate-200 hover:bg-slate-800 active:scale-95 transition"
+            className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 border border-slate-800 text-slate-200 hover:bg-slate-800 active:scale-95 transition"
             aria-label="Abrir Menu"
           >
-            <Menu size={20} />
+            <Menu size={19} />
           </button>
-          <BrandLogo size="sm" />
+          <BrandLogo size="sm" showText={false} className="sm:hidden" />
+          <BrandLogo size="sm" className="hidden sm:flex" />
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <HeaderInstallButton />
           <Link
             href={currentView === 'novo' ? '/?view=dashboard' : '/?view=novo'}
-            className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-white shadow-md active:scale-95 transition ${
+            className={`flex items-center gap-1 rounded-xl px-2.5 sm:px-3 py-2 text-xs font-bold text-white shadow-md active:scale-95 transition ${
               currentView === 'novo'
                 ? 'bg-slate-800 border border-slate-700 text-slate-300'
                 : 'bg-sky-600 hover:bg-sky-500 shadow-sky-950/60'
@@ -209,7 +210,7 @@ function DashboardContent() {
         </div>
       </header>
 
-      <main className="p-4 sm:p-6 md:p-8 max-w-7xl mx-auto space-y-6">
+      <main className="p-3.5 sm:p-6 md:p-8 pb-16 sm:pb-8 max-w-7xl mx-auto space-y-5 sm:space-y-6">
         {currentView === 'novo' ? (
           <ReportForm
             user={user}

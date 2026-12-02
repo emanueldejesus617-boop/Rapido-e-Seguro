@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import { FestiveDecorations } from '@/components/FestiveDecorations';
 
 export const metadata: Metadata = {
   title: 'CSA — Rápido e Seguro',
@@ -49,6 +50,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
       </head>
       <body className="min-h-screen bg-[#070d1e] text-slate-100 antialiased font-sans overflow-x-hidden">
+        <FestiveDecorations />
         {children}
         {/* Service Worker Registration (apenas em produção; em localhost limpa SW antigo para não quebrar CSS) */}
         <script

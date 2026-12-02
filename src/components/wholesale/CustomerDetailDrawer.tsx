@@ -131,10 +131,10 @@ export function CustomerDetailDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-5 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="w-full max-w-5xl max-h-[94vh] rounded-3xl border border-slate-800 bg-[#0c1322] shadow-2xl flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-2 sm:p-5 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="w-full max-w-5xl max-h-[95dvh] rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#0c1322] shadow-2xl flex flex-col overflow-hidden">
         {/* Cabeçalho do Cliente */}
-        <div className="p-5 sm:p-6 border-b border-slate-800/80 bg-[#090d18] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-4 sm:p-6 border-b border-slate-800/80 bg-[#090d18] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-center gap-3.5">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-lg shadow-sky-950/60 font-black text-xl shrink-0">
               {customer.nome.charAt(0).toUpperCase()}

@@ -282,9 +282,9 @@ function WholesaleContent() {
         onCloseMobile={() => setIsMobileMenuOpen(false)}
       />
 
-      <main className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
+      <main className="p-3.5 sm:p-6 lg:p-8 pb-16 sm:pb-8 max-w-7xl mx-auto space-y-5 sm:space-y-6">
         {/* Top Navbar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-slate-800/80 pb-4 sm:pb-5">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsMobileMenuOpen(true)}
@@ -349,67 +349,67 @@ function WholesaleContent() {
         )}
 
         {/* KPIs de Vendas a Grosso */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
           {/* Total Faturado */}
-          <div className="rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#0d1424] p-4 sm:p-5 shadow-xl space-y-2">
-            <div className="flex items-center justify-between text-slate-400">
-              <span className="text-xs font-bold uppercase tracking-wider">Volume Faturado</span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
-                <DollarSign size={16} />
+          <div className="rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#0d1424] p-3.5 sm:p-5 shadow-xl space-y-1.5 sm:space-y-2 min-w-0">
+            <div className="flex items-center justify-between gap-1 text-slate-400">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider truncate">Volume Faturado</span>
+              <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                <DollarSign size={15} />
               </div>
             </div>
-            <div className="text-lg sm:text-2xl font-black font-mono text-sky-400">
+            <div className="text-base sm:text-2xl font-black font-mono text-sky-400 truncate">
               {formatKz(summary?.totalRevenue || 0)}
             </div>
-            <div className="text-[11px] text-slate-500">
-              {summary?.totalSalesCount || 0} lançamentos efetuados
+            <div className="text-[10px] sm:text-[11px] text-slate-500 truncate">
+              {summary?.totalSalesCount || 0} lançamentos
             </div>
           </div>
 
           {/* Clientes Cadastrados */}
-          <div className="rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#0d1424] p-4 sm:p-5 shadow-xl space-y-2">
-            <div className="flex items-center justify-between text-slate-400">
-              <span className="text-xs font-bold uppercase tracking-wider">Clientes Ativos</span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                <Users size={16} />
+          <div className="rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#0d1424] p-3.5 sm:p-5 shadow-xl space-y-1.5 sm:space-y-2 min-w-0">
+            <div className="flex items-center justify-between gap-1 text-slate-400">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider truncate">Clientes Ativos</span>
+              <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                <Users size={15} />
               </div>
             </div>
-            <div className="text-lg sm:text-2xl font-black font-mono text-white">
+            <div className="text-base sm:text-2xl font-black font-mono text-white">
               {summary?.totalCustomers || customers.length}
             </div>
-            <div className="text-[11px] text-slate-500">
-              Cadastrados para revenda
+            <div className="text-[10px] sm:text-[11px] text-slate-500 truncate">
+              Para revenda
             </div>
           </div>
 
           {/* Bónus Distribuído */}
-          <div className="rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#0d1424] p-4 sm:p-5 shadow-xl space-y-2">
-            <div className="flex items-center justify-between text-slate-400">
-              <span className="text-xs font-bold uppercase tracking-wider">Total de Bónus</span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">
-                <Gift size={16} />
+          <div className="rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#0d1424] p-3.5 sm:p-5 shadow-xl space-y-1.5 sm:space-y-2 min-w-0">
+            <div className="flex items-center justify-between gap-1 text-slate-400">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider truncate">Total de Bónus</span>
+              <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-xl bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">
+                <Gift size={15} />
               </div>
             </div>
-            <div className="text-lg sm:text-2xl font-black font-mono text-yellow-400">
-              +{formatKz(summary?.totalBonus || 0)}
+            <div className="text-base sm:text-2xl font-black font-mono text-yellow-400 truncate">
+              {formatKz(summary?.totalBonus || 0)}
             </div>
-            <div className="text-[11px] text-slate-500">
-              Comissões e margens atribuídas
+            <div className="text-[10px] sm:text-[11px] text-slate-500 truncate">
+              Comissões atribuídas
             </div>
           </div>
 
           {/* Produto Líder */}
-          <div className="rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#0d1424] p-4 sm:p-5 shadow-xl space-y-2">
-            <div className="flex items-center justify-between text-slate-400">
-              <span className="text-xs font-bold uppercase tracking-wider">Produto Líder</span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
-                <Package size={16} />
+          <div className="rounded-2xl sm:rounded-3xl border border-slate-800 bg-[#0d1424] p-3.5 sm:p-5 shadow-xl space-y-1.5 sm:space-y-2 min-w-0">
+            <div className="flex items-center justify-between gap-1 text-slate-400">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider truncate">Produto Líder</span>
+              <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                <Package size={15} />
               </div>
             </div>
-            <div className="text-base sm:text-lg font-bold text-white truncate">
+            <div className="text-sm sm:text-lg font-bold text-white truncate">
               {summary?.topProduct ? getProductConfig(summary.topProduct.produto).label : '—'}
             </div>
-            <div className="text-[11px] font-mono text-sky-400">
+            <div className="text-[10px] sm:text-[11px] font-mono text-sky-400 truncate">
               {summary?.topProduct ? `${formatKz(summary.topProduct.totalVendido)} (${summary.topProduct.quantidade} un)` : 'Sem vendas'}
             </div>
           </div>
@@ -428,14 +428,14 @@ function WholesaleContent() {
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between lg:justify-end gap-2.5">
-            <div className="flex items-center gap-2 rounded-2xl border border-slate-800 bg-[#070b14] px-3 py-2 text-xs">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center justify-between lg:justify-end gap-2.5">
+            <div className="flex items-center gap-2 rounded-2xl border border-slate-800 bg-[#070b14] px-3 py-2 text-xs w-full sm:w-auto">
               <Calendar size={14} className="text-sky-400 shrink-0" />
               <select
                 value={selectedReportMonth}
                 onChange={(e) => setSelectedReportMonth(e.target.value)}
                 aria-label="Selecionar mês do relatório"
-                className="bg-transparent text-white font-semibold focus:outline-none cursor-pointer text-xs"
+                className="bg-transparent text-white font-semibold focus:outline-none cursor-pointer text-xs w-full sm:w-auto"
               >
                 <option value="all" className="bg-slate-900 text-white">
                   Todos os Meses
@@ -451,7 +451,7 @@ function WholesaleContent() {
             <button
               type="button"
               onClick={handleDownloadAllMonthlyPdf}
-              className="inline-flex items-center gap-2 rounded-2xl border border-sky-500/40 bg-sky-500/15 px-4 py-2.5 text-xs font-bold text-sky-300 hover:bg-sky-500 hover:text-white transition active:scale-95"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-sky-500/40 bg-sky-500/15 px-4 py-2.5 text-xs font-bold text-sky-300 hover:bg-sky-500 hover:text-white transition active:scale-95 w-full sm:w-auto"
               title="Baixar Relatório Mensal Geral de todos os clientes em PDF"
             >
               <Download size={14} />

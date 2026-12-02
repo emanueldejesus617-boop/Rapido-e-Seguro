@@ -155,9 +155,9 @@ export function DashboardPanel({
       )}
 
       {/* Filtros de Período */}
-      <div className="rounded-2xl border border-slate-800 bg-[#0d1424] p-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
-        <div className="flex flex-wrap items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-          <span className="hidden sm:flex text-xs font-semibold text-slate-400 px-2 py-1 items-center gap-1.5">
+      <div className="rounded-2xl border border-slate-800 bg-[#0d1424] p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-md">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+          <span className="hidden sm:flex text-xs font-semibold text-slate-400 px-2 py-1 items-center gap-1.5 shrink-0">
             <CalendarDays size={14} className="text-sky-400" />
             Filtro:
           </span>
@@ -165,7 +165,7 @@ export function DashboardPanel({
             <button
               key={key}
               onClick={() => onChangePeriod(key)}
-              className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all flex items-center gap-1 ${
+              className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all flex items-center gap-1 shrink-0 ${
                 currentPeriod === key
                   ? 'bg-sky-600 text-white shadow-md shadow-sky-950/50 font-bold'
                   : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
@@ -176,95 +176,95 @@ export function DashboardPanel({
             </button>
           ))}
         </div>
-        <div className="text-xs text-slate-400 px-2 font-medium flex items-center justify-between sm:justify-end gap-1.5 border-t sm:border-t-0 border-slate-800 pt-1 sm:pt-0">
+        <div className="text-xs text-slate-400 px-2 font-medium flex items-center justify-between sm:justify-end gap-1.5 border-t sm:border-t-0 border-slate-800 pt-1.5 sm:pt-0 shrink-0">
           <span className="text-slate-500">Período:</span>
           <span className="text-sky-400 font-bold">{summaryData?.period.label || '...'}</span>
         </div>
       </div>
 
       {/* 5 KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 sm:gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5 sm:gap-4">
         {/* Total Vendas */}
-        <div className="rounded-2xl sm:rounded-3xl border border-sky-900/40 bg-gradient-to-br from-[#0a1b33] to-[#080d19] p-4 sm:p-5 shadow-lg">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-sky-400/90 uppercase tracking-wider">Total Vendas</span>
-            <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
-              <DollarSign size={18} />
+        <div className="rounded-2xl sm:rounded-3xl border border-sky-900/40 bg-gradient-to-br from-[#0a1b33] to-[#080d19] p-3.5 sm:p-5 shadow-lg min-w-0">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[11px] sm:text-xs font-bold text-sky-400/90 uppercase tracking-wider truncate">Total Vendas</span>
+            <div className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
+              <DollarSign size={16} />
             </div>
           </div>
-          <div className="mt-3 text-xl sm:text-2xl md:text-3xl font-extrabold text-sky-400 font-mono">
+          <div className="mt-2 sm:mt-3 text-base sm:text-2xl md:text-3xl font-extrabold text-sky-400 font-mono truncate">
             {formatKz(summaryData?.sales.totalSales || 0)}
           </div>
-          <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1">
-            Volume faturado ({summaryData?.reportCount || 0} relatórios)
+          <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1 truncate">
+            {summaryData?.reportCount || 0} relatórios
           </p>
         </div>
 
         {/* Lucro */}
-        <div className="rounded-2xl sm:rounded-3xl border border-blue-800/40 bg-gradient-to-br from-[#0c2042] to-[#080d19] p-4 sm:p-5 shadow-lg">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-sky-300 uppercase tracking-wider">Lucro (+ Taxas)</span>
-            <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
-              <TrendingUp size={18} />
+        <div className="rounded-2xl sm:rounded-3xl border border-blue-800/40 bg-gradient-to-br from-[#0c2042] to-[#080d19] p-3.5 sm:p-5 shadow-lg min-w-0">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[11px] sm:text-xs font-bold text-sky-300 uppercase tracking-wider truncate">Lucro (+ Taxas)</span>
+            <div className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
+              <TrendingUp size={16} />
             </div>
           </div>
-          <div className="mt-3 text-xl sm:text-2xl md:text-3xl font-extrabold text-sky-300 font-mono">
+          <div className="mt-2 sm:mt-3 text-base sm:text-2xl md:text-3xl font-extrabold text-sky-300 font-mono truncate">
             {formatKz(summaryData?.sales.totalTaxas || 0)}
           </div>
-          <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1">Soma dos lucros inseridos por canal</p>
+          <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1 truncate">Lucros por canal</p>
         </div>
 
         {/* Bónus Aki */}
-        <div className="rounded-2xl sm:rounded-3xl border border-yellow-800/40 bg-gradient-to-br from-[#1f1a06] to-[#080d19] p-4 sm:p-5 shadow-lg">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-yellow-400/90 uppercase tracking-wider">Bónus Aki</span>
-            <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">
-              <Zap size={18} />
+        <div className="rounded-2xl sm:rounded-3xl border border-yellow-800/40 bg-gradient-to-br from-[#1f1a06] to-[#080d19] p-3.5 sm:p-5 shadow-lg min-w-0">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[11px] sm:text-xs font-bold text-yellow-400/90 uppercase tracking-wider truncate">Bónus Aki</span>
+            <div className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">
+              <Zap size={16} />
             </div>
           </div>
-          <div className="mt-3 text-xl sm:text-2xl md:text-3xl font-extrabold text-yellow-400 font-mono">
+          <div className="mt-2 sm:mt-3 text-base sm:text-2xl md:text-3xl font-extrabold text-yellow-400 font-mono truncate">
             {formatKz(summaryData?.sales.totalAkiBonus || 0)}
           </div>
-          <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1">Bónus acumulado do canal Aki</p>
+          <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1 truncate">Canal Aki</p>
         </div>
 
         {/* Total Saídas */}
-        <div className="rounded-2xl sm:rounded-3xl border border-rose-900/50 bg-gradient-to-br from-[#270d13] to-[#080d19] p-4 sm:p-5 shadow-lg">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-rose-400/90 uppercase tracking-wider">Total Saídas</span>
-            <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20">
-              <TrendingDown size={18} />
+        <div className="rounded-2xl sm:rounded-3xl border border-rose-900/50 bg-gradient-to-br from-[#270d13] to-[#080d19] p-3.5 sm:p-5 shadow-lg min-w-0">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[11px] sm:text-xs font-bold text-rose-400/90 uppercase tracking-wider truncate">Total Saídas</span>
+            <div className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20">
+              <TrendingDown size={16} />
             </div>
           </div>
-          <div className="mt-3 text-xl sm:text-2xl md:text-3xl font-extrabold text-rose-400 font-mono">
+          <div className="mt-2 sm:mt-3 text-base sm:text-2xl md:text-3xl font-extrabold text-rose-400 font-mono truncate">
             {formatKz(summaryData?.expenses.totalExpenses || 0)}
           </div>
-          <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1">Táxis, rendas, saldos e despesas</p>
+          <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1 truncate">Despesas &amp; saídas</p>
         </div>
 
         {/* Resultado Líquido Final */}
         <div
-          className={`rounded-2xl sm:rounded-3xl border p-4 sm:p-5 shadow-xl ${
+          className={`col-span-2 lg:col-span-1 rounded-2xl sm:rounded-3xl border p-3.5 sm:p-5 shadow-xl min-w-0 ${
             netResult >= 0
               ? 'border-sky-500/50 bg-gradient-to-br from-[#0c2847] to-[#080d19]'
               : 'border-rose-500/50 bg-gradient-to-br from-[#330f16] to-[#080d19]'
           }`}
         >
-          <div className="flex items-center justify-between">
-            <span className={`text-xs font-bold uppercase tracking-wider ${netResult >= 0 ? 'text-sky-300' : 'text-rose-300'}`}>
+          <div className="flex items-center justify-between gap-1">
+            <span className={`text-[11px] sm:text-xs font-bold uppercase tracking-wider truncate ${netResult >= 0 ? 'text-sky-300' : 'text-rose-300'}`}>
               Total Líquido
             </span>
             <div
-              className={`flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border ${
+              className={`flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border ${
                 netResult >= 0
                   ? 'bg-sky-500/20 text-sky-300 border-sky-400/30'
                   : 'bg-rose-500/20 text-rose-300 border-rose-400/30'
               }`}
             >
-              <ShieldCheck size={18} />
+              <ShieldCheck size={16} />
             </div>
           </div>
-          <div className={`mt-3 text-xl sm:text-2xl md:text-3xl font-extrabold font-mono ${netResult >= 0 ? 'text-sky-300' : 'text-rose-300'}`}>
+          <div className={`mt-2 sm:mt-3 text-xl sm:text-2xl md:text-3xl font-extrabold font-mono truncate ${netResult >= 0 ? 'text-sky-300' : 'text-rose-300'}`}>
             {formatKz(netResult)}
           </div>
           <p className="text-[10px] sm:text-[11px] text-slate-300 mt-1 font-medium">Saldo líquido apurado no caixa</p>

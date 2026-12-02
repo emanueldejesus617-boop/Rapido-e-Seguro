@@ -85,9 +85,16 @@ export default function LoginPage() {
         {/* Central hero content */}
         <div className="relative space-y-8">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-950/50 px-4 py-1.5 text-[11px] font-bold text-sky-400 uppercase tracking-wider mb-6">
-              <span className="h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse" />
-              Plataforma Profissional CSA
+            <div className="flex flex-wrap items-center gap-2 mb-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-950/50 px-4 py-1.5 text-[11px] font-bold text-sky-400 uppercase tracking-wider">
+                <span className="h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse" />
+                Plataforma Profissional CSA
+              </div>
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-gradient-to-r from-rose-950/60 via-amber-950/40 to-emerald-950/60 px-3.5 py-1.5 text-[11px] font-bold text-amber-200 shadow-sm">
+                <span aria-hidden="true">🎄</span>
+                <span>Feliz Natal &amp; Boas Festas</span>
+                <span aria-hidden="true">✨</span>
+              </div>
             </div>
             <h1 className="text-4xl xl:text-5xl font-extrabold leading-tight tracking-tight text-white">
               Controlo total<br />
@@ -158,6 +165,11 @@ export default function LoginPage() {
           {/* Mobile brand mark */}
           <div className="flex lg:hidden flex-col items-center text-center gap-2">
             <BrandLogo size="lg" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-gradient-to-r from-rose-950/50 via-amber-950/35 to-emerald-950/50 px-3 py-1 text-[10px] font-bold text-amber-200">
+              <span aria-hidden="true">🎄</span>
+              <span>Feliz Natal &amp; Boas Festas</span>
+              <span aria-hidden="true">✨</span>
+            </div>
           </div>
 
           {/* Form Card */}

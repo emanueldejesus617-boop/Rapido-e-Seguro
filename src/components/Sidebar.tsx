@@ -134,11 +134,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Sidebar Container (Responsive: Hidden on Mobile unless isOpenMobile is true, always visible on lg) */}
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-screen w-72 lg:w-64 flex-col justify-between border-r border-slate-800/80 bg-[#070b14] text-slate-200 shadow-2xl transition-transform duration-300 ease-in-out ${
+        className={`fixed left-0 top-0 z-50 flex h-[100dvh] w-[82vw] max-w-[18rem] lg:w-64 flex-col justify-between border-r border-slate-800/80 bg-[#070b14] text-slate-200 shadow-2xl transition-transform duration-300 ease-in-out ${
           isOpenMobile ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
-        <div className="p-4 flex flex-col h-[calc(100vh-80px)] overflow-y-auto">
+        <div className="p-4 flex-1 flex flex-col overflow-y-auto overscroll-contain">
           {/* Brand Header & Mobile Close Button */}
           <div className="flex items-center justify-between px-1 pt-1 pb-2">
             <Link
@@ -160,10 +160,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </button>
           </div>
 
-          {/* Tagline / System Status */}
-          <div className="mt-3 rounded-xl border border-sky-900/40 bg-sky-950/20 p-2.5 text-[11px] text-sky-300 leading-snug flex items-center gap-2">
-            <TrendingUp size={14} className="shrink-0 text-sky-400" />
-            <span>Fecho de caixa e atacado oficial CSA</span>
+          {/* Tagline / Boas Festas */}
+          <div className="mt-3 rounded-xl border border-amber-500/30 bg-gradient-to-r from-rose-950/35 via-sky-950/30 to-emerald-950/35 p-2.5 text-[11px] leading-snug flex items-center gap-2 shadow-inner">
+            <span aria-hidden="true" className="text-sm shrink-0">🎄</span>
+            <div>
+              <div className="font-bold bg-gradient-to-r from-amber-200 via-white to-emerald-200 bg-clip-text text-transparent">
+                Boas Festas &amp; Feliz Natal
+              </div>
+              <div className="text-[10px] text-sky-300/80">Fecho de caixa e atacado CSA</div>
+            </div>
           </div>
 
           {/* Separator */}
